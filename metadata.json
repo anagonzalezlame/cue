@@ -1,0 +1,6 @@
+{
+  "name": "Cue",
+  "description": "Minimalist, mobile-first TV series tracker powered by live TVMaze episode schedules with local timezone countdowns and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
