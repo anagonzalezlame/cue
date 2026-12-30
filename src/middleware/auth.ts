@@ -11,6 +11,13 @@ export const requireAuth = async (
   res: Response,
   next: NextFunction,
 ): Promise<void> => {
+  if (!adminAuth) {
+    res.status(503).json({
+      error: 'Cloud sync unavailable: configure Firebase environment variables.',
+    });
+    return;
+  }
+
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     res.status(401).json({ error: 'Unauthorized: Missing token' });

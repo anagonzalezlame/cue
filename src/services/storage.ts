@@ -1,4 +1,4 @@
-import { auth, authFetch } from '../lib/firebase.ts';
+import { auth, authFetch, isFirebaseConfigured } from '../lib/firebase.ts';
 import type { ThemeMode, TrackedShow } from '../types.ts';
 
 const SHOWS_STORAGE_KEY = 'cue.tracked_shows.v1';
@@ -113,6 +113,10 @@ export const storageService = {
 
   async loadShows(mergeLocalIfSignedIn = false): Promise<StorageLoadResult> {
     const localShows = readLocalShows();
+    if (!isFirebaseConfigured || !auth) {
+      return { shows: localShows, source: 'local' };
+    }
+
     await auth.authStateReady();
 
     if (!auth.currentUser) {
@@ -138,7 +142,7 @@ export const storageService = {
 
   async saveShow(show: TrackedShow, allShows: TrackedShow[]): Promise<{ synced: boolean; error?: string }> {
     writeLocalShows(allShows);
-    if (!auth.currentUser) {
+    if (!isFirebaseConfigured || !auth || !auth.currentUser) {
       return { synced: false };
     }
 
@@ -156,7 +160,7 @@ export const storageService = {
 
   async removeShow(tvmazeId: number, remainingShows: TrackedShow[]): Promise<{ synced: boolean; error?: string }> {
     writeLocalShows(remainingShows);
-    if (!auth.currentUser) {
+    if (!isFirebaseConfigured || !auth || !auth.currentUser) {
       return { synced: false };
     }
 

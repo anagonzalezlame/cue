@@ -9,7 +9,7 @@ import {
   type ThemeMode,
   type TrackedShow,
 } from './types.ts';
-import { logOut, signInWithGoogle, subscribeToAuth } from './lib/firebase.ts';
+import { isFirebaseConfigured, logOut, signInWithGoogle, subscribeToAuth } from './lib/firebase.ts';
 import { fetchShowWithEpisodes, type FetchedShowDetails } from './services/tvmaze.ts';
 import {
   loadThemePreference,
@@ -257,6 +257,10 @@ export default function App() {
   }, [refreshStaleShowsInBackground]);
 
   const handleSignIn = async () => {
+    if (!isFirebaseConfigured) {
+      setAuthError('Cloud sync unavailable: configure Firebase environment variables.');
+      return;
+    }
     setAuthLoading(true);
     setAuthError(null);
     try {
@@ -687,6 +691,7 @@ export default function App() {
         onClose={() => setSettingsOpen(false)}
         theme={theme}
         onThemeChange={setTheme}
+        isCloudSyncAvailable={isFirebaseConfigured}
         authUser={authUser}
         authLoading={authLoading}
         authError={authError}

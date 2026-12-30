@@ -8,6 +8,7 @@ interface SettingsSheetProps {
   onClose: () => void;
   theme: ThemeMode;
   onThemeChange: (theme: ThemeMode) => void;
+  isCloudSyncAvailable: boolean;
   authUser: AuthUserSummary | null;
   authLoading: boolean;
   authError: string | null;
@@ -23,6 +24,7 @@ export function SettingsSheet({
   onClose,
   theme,
   onThemeChange,
+  isCloudSyncAvailable,
   authUser,
   authLoading,
   authError,
@@ -78,7 +80,25 @@ export function SettingsSheet({
             Account & Cloud Sync
           </p>
 
-          {authUser ? (
+          {!isCloudSyncAvailable ? (
+            <div className="p-3.5 rounded-lg border border-[#E5E5E5] dark:border-[#262626] bg-[#FAFAFA] dark:bg-[#181818]">
+              <p className="text-sm font-medium text-[#111111] dark:text-[#F5F5F5]">
+                Local storage mode
+              </p>
+              <p className="text-xs text-[#666666] dark:text-[#999999] mt-1 leading-relaxed">
+                Cloud sync unavailable: configure Firebase environment variables. Your shows and episode progress remain saved locally in this browser.
+              </p>
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="mt-3 w-full min-h-[44px] px-4 rounded-lg border border-[#E5E5E5] dark:border-[#262626] bg-[#EFEFEF] dark:bg-[#1F1F1F] text-[#888888] dark:text-[#666666] text-sm font-medium inline-flex items-center justify-center gap-2 cursor-not-allowed"
+              >
+                <LogIn className="w-4 h-4" />
+                <span>Sign in with Google</span>
+              </button>
+            </div>
+          ) : authUser ? (
             <div className="p-3.5 rounded-lg border border-[#E5E5E5] dark:border-[#262626] bg-[#FAFAFA] dark:bg-[#181818]">
               <p className="text-sm font-semibold text-[#111111] dark:text-[#F5F5F5] truncate">
                 {authUser.displayName || 'Signed in'}
